@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      body,
+      input,
+      button {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .subscribe-button {
+        background-color: black;
+        color: white;
+        font-weight: bold;
+        padding: 15px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: background-color 0.5s ease-in-out 0s;
+        margin-bottom: 30px;
+      }
+
+      .subscribed {
+        background-color: rgb(240, 240, 240);
+        color: black;
+        transition: background-color 0.5s ease-in-out 0s;
+      }
+
+      .input-cost {
+        font-size: 15px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 13px;
+      }
+
+      .calculate-button {
+        padding: 10px;
+        background-color: green;
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 20px;
+      }
+    </style>
+    <p>Youtube Subscribe Button</p>
+    <button class="js-subscribe subscribe-button" onclick="subscribeButton()">
+      Subscribe
+    </button>
+
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping</p>
+    <p>Orders over $40 = FREE Shipping</p>
+    <input
+      type="number"
+      placeholder="Cost of Order"
+      class="js-input-cost input-cost"
+      onkeydown="calculateCostKey(event)"
+    />
+    <button class="calculate-button" onclick="calculateCost()">
+      Calculate
+    </button>
+    <p class="js-calculate"></p>
+    <script>
+      function calculateCostKey(event) {
+        const key = event.key;
+
+        if (key === "Enter") {
+          calculateCost();
+        } else if (key === "Backspace") {
+          document.querySelector(".js-input-cost").value = "";
+        }
+      }
+
+      function subscribeButton() {
+        const button = document.querySelector(".js-subscribe");
+
+        if (button.innerHTML === "Subscribe") {
+          button.innerHTML = "Subscribed";
+          button.classList.add("subscribed");
+        } else {
+          button.innerHTML = "Subscribe";
+          button.classList.remove("subscribed");
+        }
+      }
+
+      function calculateCost() {
+        let cost = Number(document.querySelector(".js-input-cost").value);
+
+        if (cost === 0) {
+          document.querySelector(".js-calculate").innerHTML = "";
+        } else if (cost < 40) {
+          cost = cost + 10;
+          document.querySelector(".js-calculate").innerHTML =
+            `Your order is : $${cost}`;
+        } else {
+          document.querySelector(".js-calculate").innerHTML =
+            `Your order is: $${cost} FREE SHIPPING!`;
+        }
+      }
+    </script>
+  </body>
+</html>
